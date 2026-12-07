@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -78,10 +79,17 @@ public class UICreateObjectMenu
     rect.localPosition = new Vector3(rect.localPosition.x, rect.localPosition.y, 0f);
   }
 
-  private static GameObject CreateVirtualListUIObject(string name, Transform parent, Vector2 sizeDelta, Vector2 anchorMin, Vector2 anchorMax, Vector2 pivot)
+  private static GameObject CreateVirtualListUIObject(
+      string name,
+      Transform parent,
+      Vector2 sizeDelta,
+      Vector2 anchorMin,
+      Vector2 anchorMax,
+      Vector2 pivot,
+      string undoName = "Create Virtual List")
   {
     var go = new GameObject(name, typeof(RectTransform));
-    Undo.RegisterCreatedObjectUndo(go, "Create Virtual List");
+    Undo.RegisterCreatedObjectUndo(go, undoName);
     go.layer = LayerMask.NameToLayer("UI");
 
     if (parent != null)
@@ -195,5 +203,37 @@ public class UICreateObjectMenu
     EditorUtility.SetDirty(root);
     EditorUtility.SetDirty(list);
     EditorSceneManager.MarkSceneDirty(EditorSceneManager.GetActiveScene());
+  }
+
+  /// <summary>
+  /// 从 GameObject/UI 右键菜单创建 TMP 文本节点；仅当目标处于 Canvas 层级内时允许创建。
+  /// </summary>
+  [MenuItem("GameObject/UI/TmpText", false, 2)]
+  private static void CreateTmpText(MenuCommand menuCommand)
+  {
+    var parent = (menuCommand.context as GameObject)?.transform ?? Selection.activeTransform;
+    if (parent == null || parent.GetComponentInParent<Canvas>(true) == null)
+    {
+      Debug.LogWarning("创建 TmpText 失败：当前未选中位于 Canvas 下的父节点。");
+      return;
+    }
+
+    var defaultSize = TMP_Settings.instance != null
+        ? TMP_Settings.defaultTextMeshProUITextContainerSize
+        : new Vector2(200f, 50f);
+    var go = CreateVirtualListUIObject("TmpText", parent, defaultSize, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), "Create TmpText");
+    GameObjectUtility.EnsureUniqueNameForSibling(go);
+
+    var tmpText = go.AddComponent<TextMeshProUGUI>();
+    tmpText.text = "New Text";
+    // 纯展示文本默认关闭射线检测，避免遮挡底层交互。
+    tmpText.raycastTarget = false;
+
+    Selection.activeGameObject = go;
+    EditorUtility.SetDirty(go);
+    if (PrefabStageUtility.GetCurrentPrefabStage() == null)
+    {
+      EditorSceneManager.MarkSceneDirty(EditorSceneManager.GetActiveScene());
+    }
   }
 }
