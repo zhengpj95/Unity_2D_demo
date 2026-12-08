@@ -50,12 +50,18 @@
 | `com.unity.ide.visualstudio` | 2.0.22                                                                | Unity Registry                                                    |
 | `com.unity.inputsystem`      | 1.14.2                                                                | Unity Registry                                                    |
 | `com.unity.test-framework`   | 1.1.33                                                                | Unity Registry                                                    |
-| `com.unity.textmeshpro`      | 3.0.9                                                                 | Unity Registry                                                    |
+| `com.unity.textmeshpro`      | 3.0.9（manifest 保留基线版本）                                         | `Packages/com.unity.textmeshpro` 内嵌自 Unity Registry 3.0.9；本地修改优先 |
 | `com.unity.timeline`         | 1.7.7                                                                 | Unity Registry                                                    |
 | `com.unity.ugui`             | 1.0.0                                                                 | Unity Registry                                                    |
 | `com.unity.visualscripting`  | 1.9.4                                                                 | Unity Registry                                                    |
 
 Unity 内置模块和上述包的间接依赖由 `Packages/packages-lock.json` 完整记录，本清单不重复展开。
+
+### Embedded Package：`com.unity.textmeshpro`
+
+- **目录**：`Packages/com.unity.textmeshpro`。Unity 2022.3 的嵌入流程使用包名作为目录名；版本 `3.0.9` 记录在 `package.json`，不要把版本号附加到目录名。
+- **来源**：Unity Registry TextMeshPro 3.0.9；`manifest.json` 保留基线依赖，`packages-lock.json` 的 source 为 `embedded`。
+- **省略文件**：`Documentation~/`、`Tests/`、`CHANGELOG.md` 和 `.signature` 不参与项目运行或包解析，未纳入仓库副本。`LICENSE.md`、包清单、运行时代码、Editor 代码、资源、转换数据及其 `.meta` 均保留。
 
 ### 本地 tarball 依赖：`com.ramenvr.autopilot`
 
