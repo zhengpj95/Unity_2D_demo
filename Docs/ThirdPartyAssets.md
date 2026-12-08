@@ -18,7 +18,7 @@
 | `Assets/Arts/Tiny RPG Forest`                                        | Tiny RPG Forest / Luis Zuno（Ansimuz）           | [OpenGameArt 页面](https://opengameart.org/content/tiny-rpg-forest)                  | 本地未记录 | 页面将美术标记为 CC0；页面中的音乐采用单独的署名要求。本地目录当前为 `Artwork` | 若以后导入音乐，单独登记音乐来源和署名要求                   |
 | `Assets/Arts/Goblin`                                                 | LPC 组合角色 / 多位作者                          | 目录内 `credits.txt` 列出的 OpenGameArt 与 GitHub 页面                               | 本地未记录 | `credits.txt` 按组成图层列出 OGA-BY、CC-BY、CC-BY-SA、GPL、CC0 等许可          | 保留完整 `credits.txt`，发行时按选用的许可完成署名和对应义务 |
 | `Assets/Arts/GreenPig`                                               | LPC 组合角色 / 多位作者                          | 目录内 `credits.txt` 列出的 OpenGameArt 页面                                         | 本地未记录 | `credits.txt` 按组成图层列出 OGA-BY、CC-BY、CC-BY-SA、GPL、CC0 等许可          | 保留完整 `credits.txt`，发行时按选用的许可完成署名和对应义务 |
-| `Assets/ThirdParty/TextMesh Pro`                                     | TextMesh Pro Essential Resources / Unity         | Unity Editor 随 `com.unity.textmeshpro` 导入                                         | 3.0.7      | 版本来自 `Packages/manifest.json`；目录保存字体、样式和 Shader 等项目资源      | 升级包后检查 Essential Resources 的兼容性                    |
+| `Assets/ThirdParty/TextMesh Pro`                                     | TextMesh Pro Essential Resources / Unity         | Unity Editor 随 `com.unity.textmeshpro` 导入                                         | 3.0.9      | 版本来自 `Packages/manifest.json`；目录保存字体、样式和 Shader 等项目资源      | 升级包后检查 Essential Resources 的兼容性                    |
 | `Assets/ThirdParty/xLua`、`Assets/ThirdParty/xLua/Plugins`           | xLua / Tencent                                   | [Tencent/xLua](https://github.com/Tencent/xLua)；名称和本地 changelog 可对应到该项目 | 2.1.15     | 版本来自 `Assets/ThirdParty/xLua/CHANGELOG.txt`；仓库内未找到 LICENSE            | 补充与当前版本匹配的 LICENSE、提交号或原始发布包记录         |
 | `Assets/Plugins/Protobuf/Google.Protobuf.dll`                        | Google.Protobuf                                  | 获取渠道待确认                                                                       | 3.35.1     | 版本来自 DLL 产品元数据；仓库内未找到许可证副本                                | 记录 NuGet 或发布包来源并补许可证                            |
 | `Assets/Plugins/Protobuf/System.Runtime.CompilerServices.Unsafe.dll` | Microsoft System.Runtime.CompilerServices.Unsafe | 获取渠道待确认                                                                       | 6.1.2      | 版本来自 DLL 产品元数据；仓库内未找到许可证副本                                | 记录 NuGet 或发布包来源并补许可证                            |
@@ -50,7 +50,7 @@
 | `com.unity.ide.visualstudio` | 2.0.22                                                                | Unity Registry                                                    |
 | `com.unity.inputsystem`      | 1.14.2                                                                | Unity Registry                                                    |
 | `com.unity.test-framework`   | 1.1.33                                                                | Unity Registry                                                    |
-| `com.unity.textmeshpro`      | 3.0.7                                                                 | Unity Registry                                                    |
+| `com.unity.textmeshpro`      | 3.0.9                                                                 | Unity Registry                                                    |
 | `com.unity.timeline`         | 1.7.7                                                                 | Unity Registry                                                    |
 | `com.unity.ugui`             | 1.0.0                                                                 | Unity Registry                                                    |
 | `com.unity.visualscripting`  | 1.9.4                                                                 | Unity Registry                                                    |
@@ -62,7 +62,7 @@ Unity 内置模块和上述包的间接依赖由 `Packages/packages-lock.json` �
 - **文件位置**：`Packages/Autopilot-Unity2022.3-fixed-v3.tgz`，随仓库提交，任何成员 clone 后即可解析，不依赖个人机器的下载目录。
 - **声明方式**：`Packages/manifest.json` 中写 `"com.ramenvr.autopilot": "file:Autopilot-Unity2022.3-fixed-v3.tgz"`。UPM 的 `file:` 相对路径以 `Packages/` 目录为基准，因此指向同目录下的 tarball；`packages-lock.json` 中对应记录为 `source: "local-tarball"`。
 - **用途**：Editor 侧工具（代码生成/编辑器集成），不参与运行时构建，不影响包体。
-- **间接依赖**：包自身声明 `com.unity.nuget.mono-cecil` 1.11.6、`com.unity.inputsystem` 1.7.0、`com.unity.ugui` 1.0.0、`com.unity.textmeshpro` 3.0.6；实际解析结果受 manifest 中更高版本约束（inputsystem 1.14.2、textmeshpro 3.0.7）。
+- **间接依赖**：包自身声明 `com.unity.nuget.mono-cecil` 1.11.6、`com.unity.inputsystem` 1.7.0、`com.unity.ugui` 1.0.0、`com.unity.textmeshpro` 3.0.6；实际解析结果受 manifest 中更高版本约束（inputsystem 1.14.2、textmeshpro 3.0.9）。
 - **升级方式**：用新版本 tarball 替换文件（保持文件名一致）或新增带版本号的文件名，同步修改 `manifest.json` 与 `packages-lock.json`，并更新本节的版本、校验值和获取记录。
 - **SHA256**：待补充（执行 `Get-FileHash "Packages/Autopilot-Unity2022.3-fixed-v3.tgz" -Algorithm SHA256` 后记录，用于确认仓库中的 tgz 与验证过的 fixed-v3 是同一份文件）。
 - **包内元数据**：tarball 内 `package.json` 的版本号与 `LICENSE` 尚待确认；`fixed-v3` 是外部打过 Unity 2022.3 兼容补丁的构建，需保留原始获取记录以便追溯补丁内容。
