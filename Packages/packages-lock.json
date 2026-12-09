@@ -5,7 +5,7 @@
       "depth": 0,
       "source": "git",
       "dependencies": {},
-      "hash": "c612a4fef60f2ae57614b73202d2d261ba56aa3e"
+      "hash": "ab561fd372e3a2016b790b9e37277c84e1d3345b"
     },
     "com.ramenvr.autopilot": {
       "version": "file:Autopilot-Unity2022.3-fixed-v3.tgz",
@@ -246,7 +246,7 @@
       "url": "https://packages.unity.cn"
     },
     "com.unity.textmeshpro": {
-      "version": "3.0.9",
+      "version": "file:com.unity.textmeshpro",
       "depth": 0,
       "source": "embedded",
       "dependencies": {
